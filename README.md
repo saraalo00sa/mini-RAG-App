@@ -1,1 +1,27 @@
 # mini-RAG-App
+
+This is a minimal implementation of RAG model for guestion answering.
+
+
+
+# Reqirements 
+
+Operating System: Linux (recommended via WSL on Windows)
+
+Python Version: Python 3.8 or higher
+
+Package Manager: Conda (Miniconda)
+
+Official Python version support: https://devguide.python.org/versions/
+
+Miniconda documentation: https://docs.conda.io/en/latest/miniconda.html
+
+# Install  Python using MiniConda
+1) crate new env using sollwing command:
+
+$conda create -n mini-RAG-App
+
+Activate the Environment:
+
+$conda activate mini-RAG-App
+
