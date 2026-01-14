@@ -25,3 +25,13 @@ Activate the Environment:
 
 $conda activate mini-RAG-App
 
+## insatall requierments.txt Pakages
+
+$ pip install -r requiremnets.txt
+
+
+## Setup .env variables
+
+$ cp .env.example variables
+
+Set your  enviroment varibles in the '.env' like 'OPENIA_API_KEY'
