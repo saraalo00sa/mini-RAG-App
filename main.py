@@ -7,4 +7,3 @@ def welcome():
     return {
         "message": "hello"
     }
-
