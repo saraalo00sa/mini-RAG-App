@@ -19,7 +19,7 @@ class DataController(BaseController):
             return False, ResponseSignal.FILE_NOTALLOWED.value
         
         
-        contents = file.file.seek(0)
+        contents = file.file.read()
         if len(contents) > self.settings.FILE_MAX_SIZE:
             return False, ResponseSignal.FILE_SIZE_EXCEEDED.value
        
@@ -28,22 +28,22 @@ class DataController(BaseController):
     
 
     def  generate_unique_filename(self,orig_file_name:str,project_id:str):
-         random_Ksy = self.generate_random_filename()
+         random_Key = self.generate_random_string()
          project_path = ProjectController().get_project_path(project_id=project_id)
 
          cleaned_file_name=self.get_clean_file_name(orig_file_name=orig_file_name)
          new_file_path=os.path.join(
             project_path,
-            random_Ksy+ "_" + cleaned_file_name
+            random_Key+ "_" + cleaned_file_name
                     
           )
          
          while os.path.exists(new_file_path):
                 
-            random_Ksy = self.generate_random_filename()
+            random_Key = self.generate_random_string()
             new_file_path=os.path.join(
             project_path,
-            random_Ksy+"_"+cleaned_file_name
+            random_Key+"_"+cleaned_file_name
                     
           )
             

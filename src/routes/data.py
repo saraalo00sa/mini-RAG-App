@@ -5,7 +5,9 @@ import aiofiles
 from helper.config import get_settings, Settings
 from controllers import DataController, ProjectController
 from models import ResponseSignal
+import logging
 
+logger = logging.getLogger('uvicorn.error')#تلم الايرور
 
 data_router = APIRouter(
     prefix="/api/v1/data",
@@ -42,14 +44,27 @@ async def upload_data(
 
     os.makedirs(project_dir_path, exist_ok=True)
 
+    try:
     # 4. save file
-    async with aiofiles.open(file_path, 'wb') as f:
-        while True:
+     async with aiofiles.open(file_path, 'wb') as f:
+      while True:
             chunk = await file.read(settings.FILE_DEFAULT_CHUNK_SIZE)
             if not chunk:
                 break
             await f.write(chunk)
 
+    except Exception as e:
+     logger.error(f"Error while Uploading file: {e}")
+
     return JSONResponse(
-        content={"signal": ResponseSignal.FILE_UPLOAD_SUCCCESS.value}
+        status_code=status.HTTP_400_BAD_REQUEST,
+        content={
+            "signal": ResponseSignal.FILE_UPLOAD_FAILED.value
+        }
     )
+
+    return JSONResponse(
+    content={
+        "signal": ResponseSignal.FILE_UPLOAD_SUCCCESS.value
+    }
+)
