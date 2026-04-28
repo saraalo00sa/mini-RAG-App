@@ -1,6 +1,5 @@
-from fastapi import FastAPI,APIRouter
-from dotenv import load_dotenv
-import os
+from fastapi import APIRouter, Depends
+from helper.config import get_settings
 
 
 
@@ -10,12 +9,9 @@ base_router = APIRouter(
 )
 
 @base_router.get("/")
-async def welcome():
-
-    app_name = os.getenv('APP_NAME')
-    app_version = os.getenv('APP_VERSION')
-
+async def welcome(settings=Depends(get_settings)):
+   
     return {
-        "app_name": app_name,
-        "app_version": app_version,
+        "app_name": settings.APP_NAME,
+        "app_version": settings.APP_VERSION,
     }

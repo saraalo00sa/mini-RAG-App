@@ -38,8 +38,8 @@ Set your  enviroment varibles in the '.env' like 'OPENIA_API_KEY'
 
 
 ## Run FastAPI Server 
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
 
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ## POSTMAN Collection 
 
 Download POSTMAN coolection from [(assets/Postman.lnk)]
