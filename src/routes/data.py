@@ -21,13 +21,15 @@ async def upload_data(
     file: UploadFile,
     settings: Settings = Depends(get_settings)
 ):
-    # validate file properties
+
     data_controller = DataController()
+
+    # 1. validate file
     is_valid, result_signal = data_controller.validate_uploaded_file(file=file)
 
     if not is_valid:
         return JSONResponse(
-            status_code=status.HTTP_400_BAD_REQUEST,  # شلت .value
+            status_code=status.HTTP_400_BAD_REQUEST,
             content={"signal": result_signal.value}
         )
 
@@ -35,36 +37,36 @@ async def upload_data(
     project_dir_path = ProjectController().get_project_path(project_id=project_id)
 
     # 3. build file path
-    file_path = data_controller.generate_unique_filename(
+    file_path, file_id = data_controller.generate_unique_filepath(
         orig_file_name=file.filename,
         project_id=project_id
-
-
-    )
+)
 
     os.makedirs(project_dir_path, exist_ok=True)
 
     try:
-    # 4. save file
-     async with aiofiles.open(file_path, 'wb') as f:
-      while True:
-            chunk = await file.read(settings.FILE_DEFAULT_CHUNK_SIZE)
-            if not chunk:
-                break
-            await f.write(chunk)
+        # 4. save file
+        async with aiofiles.open(file_path, 'wb') as f:
+            while True:
+                chunk = await file.read(settings.FILE_DEFAULT_CHUNK_SIZE)
+                if not chunk:
+                    break
+                await f.write(chunk)
 
     except Exception as e:
-     logger.error(f"Error while Uploading file: {e}")
+        logger.error(f"Error while Uploading file: {e}")
 
-    return JSONResponse(
-        status_code=status.HTTP_400_BAD_REQUEST,
-        content={
-            "signal": ResponseSignal.FILE_UPLOAD_FAILED.value
-        }
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={
+                "signal": ResponseSignal.FILE_UPLOAD_FAILED.value
+            }
     )
 
+    # ✅ النجاح يكون هنا (خارج try/except)
     return JSONResponse(
-    content={
-        "signal": ResponseSignal.FILE_UPLOAD_SUCCCESS.value
-    }
+        content={
+            "signal": ResponseSignal.FILE_UPLOAD_SUCCCESS.value,
+            "file_id": file_id
+        }
 )

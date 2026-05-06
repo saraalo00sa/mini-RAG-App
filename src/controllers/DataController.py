@@ -27,7 +27,7 @@ class DataController(BaseController):
         return True, ResponseSignal.FILE_UPLOAD_SUCCCESS.value
     
 
-    def  generate_unique_filename(self,orig_file_name:str,project_id:str):
+    def  generate_unique_filepath(self,orig_file_name:str,project_id:str):
          random_Key = self.generate_random_string()
          project_path = ProjectController().get_project_path(project_id=project_id)
 
@@ -47,7 +47,7 @@ class DataController(BaseController):
                     
           )
             
-         return new_file_path
+         return new_file_path,random_Key+"_"+cleaned_file_name
          
     def get_clean_file_name(self, orig_file_name: str):
     
