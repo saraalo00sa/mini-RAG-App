@@ -43,3 +43,13 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ## POSTMAN Collection 
 
 Download POSTMAN coolection from [(assets/Postman.lnk)]
+
+
+## Run Docker Compose Services
+ 
+ $ cd docker
+ $ cp .env.example .env
+
+ ubdate '.env' with eour credentails
+
+ 
