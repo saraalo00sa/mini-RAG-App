@@ -10,6 +10,10 @@ from .schemas.data import ProcessRequstSchema
 from models.ProjectModel import ProjectModel
 from models.ChunkModel import ChunkModel
 from models.db_schemas import DataChunk
+from models.db_schemas import Asset
+from models.AssetModel import AssetModel
+from models.enums.AssetTypeEnum import AssetTypeEnum
+
 
 logger = logging.getLogger('uvicorn.error')#تلم الايرور
 
@@ -79,11 +83,30 @@ async def upload_data(
             }
     )
 
+
+    # STORE Asset into the database
+    asset_model = await AssetModel.create_instance(
+    db_client=request.app.db_client
+)
+
+    asset_resource = Asset(
+    asset_project_id=project.id,
+    asset_type=AssetTypeEnum.FILE.value,
+    asset_name=file_id,
+    asset_size=os.path.getsize(file_path)
+)
+
+    asset_record = await asset_model.create_asset(
+    asset=asset_resource
+)
+
+
+
     # ✅ النجاح يكون هنا (خارج try/except)
     return JSONResponse(
         content={
             "signal": ResponseSignal.FILE_UPLOAD_SUCCCESS.value,
-            "file_id": file_id,
+            "file_id": str(asset_record.id),
             
         }
 )
