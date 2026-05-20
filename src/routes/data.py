@@ -27,7 +27,7 @@ async def upload_data(
     settings: Settings = Depends(get_settings)
 ):
     
-    project_model=ProjectModel.create_instance(
+    project_model=await ProjectModel.create_instance(
         db_client=request.app.db_client
     )
 
@@ -102,7 +102,7 @@ async def process_endpoint(
 
     #
         
-    project_model=ProjectModel.create_instance(
+    project_model=await ProjectModel.create_instance(
         db_client=request.app.db_client
     )
 
@@ -110,7 +110,7 @@ async def process_endpoint(
     project_id=project_id
 )
     
-    chunk_model = ChunkModel(
+    chunk_model = await ChunkModel.create_instance(
     db_client=request.app.db_client
 )
     if do_reset==1:
@@ -150,7 +150,7 @@ async def process_endpoint(
     for i, chunk in enumerate(file_chunks)
 ]
 
-    chunk_model = ChunkModel(
+    chunk_model = await ChunkModel.create_instance(
     db_client=request.app.db_client
 )
 

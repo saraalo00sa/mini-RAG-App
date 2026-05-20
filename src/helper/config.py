@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     FILE_MAX_SIZE: int
     FILE_DEFAULT_CHUNK_SIZE:int
 
+
+    MONGO_URL:str
+    MONGO_DB:str
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"

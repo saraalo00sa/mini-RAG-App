@@ -18,12 +18,14 @@ class DataController(BaseController):
         if file.content_type not in self.settings.FILE_ALLOWED_EXTENSIONS:
             return False, ResponseSignal.FILE_NOTALLOWED.value
         
-        
         contents = file.file.read()
+        file.file.seek(0)
+        
+        
         if len(contents) > self.settings.FILE_MAX_SIZE:
             return False, ResponseSignal.FILE_SIZE_EXCEEDED.value
        
-       
+        
         return True, ResponseSignal.FILE_UPLOAD_SUCCCESS.value
     
 
@@ -55,7 +57,7 @@ class DataController(BaseController):
         clean_file_name = orig_file_name.strip()
 
         # استبدال أي شيء غير حروف/أرقام بـ underscore
-        clean_file_name = re.sub(r'[^\w]', '_', clean_file_name)
+        clean_file_name = re.sub(r'[^\w.]', '_', clean_file_name)
 
         # إزالة الـ underscores المتكررة
         clean_file_name = re.sub(r'_+', '_', clean_file_name)
