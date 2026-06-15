@@ -27,6 +27,9 @@ class ProcessController(BaseController):
         return ".pdf"
 
      return os.path.splitext(file_id)[-1]
+    
+     if not os.path.exists(file_path):
+          return None
 
     def get_file_loader(self, file_id: str):
 
@@ -45,7 +48,11 @@ class ProcessController(BaseController):
     def get_file_content(self, file_id: str):
          
       loader=self.get_file_loader(file_id=file_id)
-      return loader.load()
+      if loader:
+       return loader.load()
+      
+
+      return None
 
     def process_file_content(
         self,

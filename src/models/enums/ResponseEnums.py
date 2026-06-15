@@ -9,3 +9,6 @@ class ResponseSignal(Enum):
    FILE_UPLOAD_FAILED="File upload failed "
    PROSSING_FAILED="Proessing failed"
    PROSSING_SUCCESS="Processing Success"
+   NO_FILES_ERROR="not_found_files"
+   FILE_ID_ERROR="no_fil_found_with_this_id"
+
